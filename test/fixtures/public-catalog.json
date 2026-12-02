@@ -1,0 +1,11 @@
+{
+  "source": "https://platform.acedata.cloud/api/v1/apis/d656e357-50cb-4390-b8c9-67464bc2a2f2/",
+  "task_source": "https://platform.acedata.cloud/api/v1/apis/4fedc9b2-45d7-4e8f-8ce4-8f00ae31c78a/",
+  "retrieved": "2026-12-03",
+  "actions": ["generate", "image_to_video", "reference_to_video", "video_edit"],
+  "models": ["happyhorse-1.0-t2v", "happyhorse-1.1-t2v", "happyhorse-1.0-i2v", "happyhorse-1.1-i2v", "happyhorse-1.0-r2v", "happyhorse-1.1-r2v", "happyhorse-1.0-video-edit"],
+  "ratios": ["16:9", "9:16", "1:1", "4:3", "3:4"],
+  "resolutions": ["720P", "1080P"],
+  "audio_settings": ["auto", "origin"],
+  "task_actions": ["retrieve", "retrieve_batch"]
+}

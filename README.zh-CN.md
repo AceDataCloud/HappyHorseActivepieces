@@ -1,12 +1,12 @@
 # HappyHorse：Activepieces 插件
 
-通过 Ace Data Cloud 创建 HappyHorse 视频，并按**同一任务 ID**查询。这是 Ace 提供的独立集成，不冒充 HappyHorse 官方产品。[English](README.md)
+通过 Ace Data Cloud 创建或编辑 HappyHorse 视频，并按**同一任务 ID**查询。这是 Ace 提供的独立集成，不冒充 HappyHorse 官方产品。[English](README.md)
 
 **2026-10-19 状态：**[`@acedatacloud/piece-happyhorse@0.1.0`](https://www.npmjs.com/package/@acedatacloud/piece-happyhorse/v/0.1.0) 已正式发布并带 provenance，公开 registry 包和普通 npm 安装已核验。包括 HappyHorse 在内的七个 Ace Piece 均通过官方 CE 0.92.3 的 registry 安装与无密钥 quickstart 导入（[验证回执](https://github.com/AceDataCloud/SunoActivepieces/actions/runs/39173846837)）；使用服务端 API，没有填 Key 或执行动作。官方共享目录仍待接受，不会因 npm 发布自动出现在所有实例的搜索结果中。
 
 ## 1. 官方安装入口与实例安装
 
-参照 [Activepieces 官方社区发布文档](https://www.activepieces.com/docs/build-pieces/sharing-pieces/community)。CE 0.92.2+ 管理员进入 **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry**，输入包名与已发布版本（本次目标为 `0.1.4`）。安装后在流程搜索 **HappyHorse**，核对 **HappyHorse** 的名称、图标和创建/查询两个动作。
+参照 [Activepieces 官方社区发布文档](https://www.activepieces.com/docs/build-pieces/sharing-pieces/community)。CE 0.92.2+ 管理员进入 **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry**，输入包名与已发布版本（本源码目标为 `0.1.5`）。安装后在流程搜索 **HappyHorse**，核对名称、图标及文生、首帧图生、参考图生、视频编辑、单查、批查六个动作。
 
 ![官方文档中的安装弹窗，仅作界面参考](docs/screenshots/install-piece.png)
 
@@ -33,6 +33,19 @@
 3. 创建只执行一次，保存 task_id；查询已映射同一 ID。pending 时只重复查询，不把创建放进轮询。
 4. 仅终态 succeeded/success=true 使用 media_urls；到[请求记录](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)核对一次创建与 Credits 扣费。查询不会再次创建内容。
 
-首版仅支持文生视频，不宣称参考图/视频或编辑全部动作。源码测试未发付费请求。401/403 核 Key/权限，400 核模型参数，429 降并发；创建超时/5xx 先查记录，避免重复计费。HTTP 与样例创建均不自动重试。
+### 其他动作
+
+| 动作 | 必填素材 | 比例和时长 | 样例 |
+| --- | --- | --- | --- |
+| 首帧图生视频 | 首帧图片 URL，提示词可选 | 比例继承图片；3–15 秒 | [首帧图生](examples/image-quickstart.json) |
+| 参考图生视频 | 提示词和 1–9 张参考图片 URL | 选择比例；3–15 秒 | [参考图生](examples/reference-quickstart.json) |
+| 视频编辑 | 提示词和视频 URL；可选 0–5 张参考图片 | 比例和时长继承输入视频 | [视频编辑](examples/edit-quickstart.json) |
+| 批量查询 | 1–50 个原任务 ID | 只读查询；不存在的任务标为 `not_found` | [批量查询](examples/batch-quickstart.json) |
+
+使用前替换样例中的 URL 并选择连接。参考图是 HTTP(S) 图片地址，每行一个或 JSON 数组；请使用有权处理且可访问的素材。各动作仅列出对应模型，并支持 720P/1080P、可选随机种子、水印和回调地址；回调会收到任务结果，应使用自己控制的地址。详见[视频接口](https://platform.acedata.cloud/api/v1/apis/d656e357-50cb-4390-b8c9-67464bc2a2f2/)和[任务接口](https://platform.acedata.cloud/api/v1/apis/4fedc9b2-45d7-4e8f-8ce4-8f00ae31c78a/)。
+
+视频编辑按**输入与输出视频时长之和**计费，提交前查看实时价格。批查保持请求顺序并逐项返回状态；只有全部任务成功才算整体成功。未完成或失败结果不会把预览 URL 当最终结果返回，已结束但没有最终视频会报错。
+
+源码测试未发付费请求。401/403 核 Key/权限，400 核模型参数，429 降并发；创建超时/5xx 先查记录，避免重复计费。HTTP 与样例创建均不自动重试。
 
 仅向 api.acedata.cloud 发送输入和 Key，验证证书、清理内部路由输出；暂不支持 HTTPS 代理配置。价格与账单使用 Credits，不能直接当 USD。开发运行 npm ci --legacy-peer-deps --ignore-scripts、npm test、npm pack --dry-run。更多动作与排障见英文指南。

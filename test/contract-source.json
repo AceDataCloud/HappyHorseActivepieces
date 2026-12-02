@@ -4,8 +4,15 @@
   "source_file": "tools/api_contracts.py",
   "only_exposed_operations": [
     "happyhorse_generate_video",
-    "happyhorse_task_retrieve"
+    "happyhorse_image_to_video",
+    "happyhorse_reference_to_video",
+    "happyhorse_video_edit",
+    "happyhorse_task_retrieve",
+    "happyhorse_tasks_retrieve_batch"
   ],
   "read_on": "2026-10-18 Asia/Shanghai",
+  "public_video_contract": "https://platform.acedata.cloud/api/v1/apis/d656e357-50cb-4390-b8c9-67464bc2a2f2/",
+  "public_tasks_contract": "https://platform.acedata.cloud/api/v1/apis/4fedc9b2-45d7-4e8f-8ce4-8f00ae31c78a/",
+  "public_contract_checked_on": "2026-12-03 Asia/Shanghai",
   "live_creation_tested": false
 }

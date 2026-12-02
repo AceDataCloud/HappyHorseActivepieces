@@ -27,7 +27,7 @@ test('quickstart prepares a valid generation and queries its same task without p
     requests.push(request);
     return request.url.endsWith('/happyhorse/videos')
       ? { body: { task_id: 'quickstart-task' } }
-      : { body: { finished_at: '2026-10-17T00:00:00Z', response: {
+      : { body: { id: 'quickstart-task', finished_at: '2026-10-17T00:00:00Z', response: {
         state: 'succeeded', data: [{ video_url: 'https://example.com/final.mp4' }],
       } } };
   };
