@@ -1,0 +1,883 @@
+{
+  "logoSha256": "e8bbb025ef4096453aa403c7e7eaac9e02462a3d0864113441801017417a4cf7",
+  "cases": [
+    {
+      "name": "submit_once",
+      "action": "happyhorse_image_to_video",
+      "input": {
+        "image_url": "https://example.test/first.png",
+        "model": "happyhorse-1.1-i2v",
+        "duration": 3,
+        "resolution": "720P"
+      },
+      "route": "/happyhorse/videos",
+      "request": {
+        "action": "image_to_video",
+        "model": "happyhorse-1.1-i2v",
+        "image_url": "https://example.test/first.png",
+        "duration": 3,
+        "resolution": "720P",
+        "async": true
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56"
+        },
+        "result": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "pending_original",
+      "action": "happyhorse_task_retrieve",
+      "input": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "wait_seconds": 0
+      },
+      "route": "/happyhorse/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "finished_at": null,
+          "response": {
+            "success": true,
+            "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+            "data": [
+              {
+                "video_url": "https://example.test/preview.mp4"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "media_urls": [],
+        "data": [
+          {}
+        ],
+        "result": {
+          "success": true,
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "data": [
+            {}
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "succeeded_original",
+      "action": "happyhorse_task_retrieve",
+      "input": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "wait_seconds": 0
+      },
+      "route": "/happyhorse/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "finished_at": 1700000000,
+          "response": {
+            "success": true,
+            "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+            "data": [
+              {
+                "state": "succeeded",
+                "video_url": "https://example.test/final.mp4"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "status": "succeeded",
+        "success": true,
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "media_urls": [
+          "https://example.test/final.mp4"
+        ],
+        "data": [
+          {
+            "state": "succeeded",
+            "video_url": "https://example.test/final.mp4"
+          }
+        ],
+        "result": {
+          "success": true,
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "data": [
+            {
+              "state": "succeeded",
+              "video_url": "https://example.test/final.mp4"
+            }
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "generate_ratio",
+      "action": "happyhorse_generate_video",
+      "input": {
+        "prompt": "Landscape",
+        "model": "happyhorse-1.0-t2v",
+        "duration": 15,
+        "resolution": "1080P",
+        "ratio": "4:3",
+        "watermark": true,
+        "seed": 0
+      },
+      "route": "/happyhorse/videos",
+      "request": {
+        "action": "generate",
+        "model": "happyhorse-1.0-t2v",
+        "prompt": "Landscape",
+        "duration": 15,
+        "resolution": "1080P",
+        "ratio": "4:3",
+        "watermark": true,
+        "seed": 0,
+        "async": true
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "generate-task"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "generate-task",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "generate-task"
+        },
+        "result": {
+          "task_id": "generate-task"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "image_with_prompt",
+      "action": "happyhorse_image_to_video",
+      "input": {
+        "image_url": "https://example.test/first.png",
+        "prompt": "Move slowly",
+        "model": "happyhorse-1.0-i2v",
+        "duration": 4,
+        "resolution": "1080P"
+      },
+      "route": "/happyhorse/videos",
+      "request": {
+        "action": "image_to_video",
+        "model": "happyhorse-1.0-i2v",
+        "prompt": "Move slowly",
+        "image_url": "https://example.test/first.png",
+        "duration": 4,
+        "resolution": "1080P",
+        "async": true
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "image-task"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "image-task",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "image-task"
+        },
+        "result": {
+          "task_id": "image-task"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "reference_nine",
+      "action": "happyhorse_reference_to_video",
+      "input": {
+        "prompt": "Move",
+        "image_urls": "https://example.test/0.png\nhttps://example.test/1.png\nhttps://example.test/2.png\nhttps://example.test/3.png\nhttps://example.test/4.png\nhttps://example.test/5.png\nhttps://example.test/6.png\nhttps://example.test/7.png\nhttps://example.test/8.png",
+        "model": "happyhorse-1.1-r2v",
+        "duration": 3,
+        "resolution": "720P",
+        "ratio": "3:4"
+      },
+      "route": "/happyhorse/videos",
+      "request": {
+        "action": "reference_to_video",
+        "model": "happyhorse-1.1-r2v",
+        "prompt": "Move",
+        "image_urls": [
+          "https://example.test/0.png",
+          "https://example.test/1.png",
+          "https://example.test/2.png",
+          "https://example.test/3.png",
+          "https://example.test/4.png",
+          "https://example.test/5.png",
+          "https://example.test/6.png",
+          "https://example.test/7.png",
+          "https://example.test/8.png"
+        ],
+        "duration": 3,
+        "resolution": "720P",
+        "ratio": "3:4",
+        "async": true
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "refs-task"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "refs-task",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "refs-task"
+        },
+        "result": {
+          "task_id": "refs-task"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "reference_one_json",
+      "action": "happyhorse_reference_to_video",
+      "input": {
+        "prompt": "Scene",
+        "image_urls": "[\"https://example.test/first.png\"]",
+        "model": "happyhorse-1.0-r2v",
+        "duration": 5,
+        "resolution": "1080P",
+        "ratio": "1:1"
+      },
+      "route": "/happyhorse/videos",
+      "request": {
+        "action": "reference_to_video",
+        "model": "happyhorse-1.0-r2v",
+        "prompt": "Scene",
+        "image_urls": [
+          "https://example.test/first.png"
+        ],
+        "duration": 5,
+        "resolution": "1080P",
+        "ratio": "1:1",
+        "async": true
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "one-ref-task"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "one-ref-task",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "one-ref-task"
+        },
+        "result": {
+          "task_id": "one-ref-task"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "edit_without_refs",
+      "action": "happyhorse_video_edit",
+      "input": {
+        "prompt": "Add clouds",
+        "video_url": "https://example.test/source.mp4",
+        "model": "happyhorse-1.0-video-edit",
+        "resolution": "720P",
+        "audio_setting": "auto"
+      },
+      "route": "/happyhorse/videos",
+      "request": {
+        "action": "video_edit",
+        "model": "happyhorse-1.0-video-edit",
+        "prompt": "Add clouds",
+        "video_url": "https://example.test/source.mp4",
+        "resolution": "720P",
+        "audio_setting": "auto",
+        "async": true
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "edit-task"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "edit-task",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "edit-task"
+        },
+        "result": {
+          "task_id": "edit-task"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "edit_five_refs",
+      "action": "happyhorse_video_edit",
+      "input": {
+        "prompt": "Edit scene",
+        "video_url": "https://example.test/source.mp4",
+        "image_urls": "[\"https://example.test/0.png\", \"https://example.test/1.png\", \"https://example.test/2.png\", \"https://example.test/3.png\", \"https://example.test/4.png\"]",
+        "model": "happyhorse-1.0-video-edit",
+        "resolution": "1080P",
+        "audio_setting": "origin",
+        "seed": 42,
+        "callback_url": "https://example.test/callback"
+      },
+      "route": "/happyhorse/videos",
+      "request": {
+        "action": "video_edit",
+        "model": "happyhorse-1.0-video-edit",
+        "prompt": "Edit scene",
+        "video_url": "https://example.test/source.mp4",
+        "image_urls": [
+          "https://example.test/0.png",
+          "https://example.test/1.png",
+          "https://example.test/2.png",
+          "https://example.test/3.png",
+          "https://example.test/4.png"
+        ],
+        "resolution": "1080P",
+        "audio_setting": "origin",
+        "seed": 42,
+        "callback_url": "https://example.test/callback",
+        "async": true
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "edit-five-task"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "edit-five-task",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "edit-five-task"
+        },
+        "result": {
+          "task_id": "edit-five-task"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "batch_mixed",
+      "action": "happyhorse_tasks_retrieve_batch",
+      "input": {
+        "ids": "first,second\nmissing"
+      },
+      "route": "/happyhorse/tasks",
+      "request": {
+        "action": "retrieve_batch",
+        "ids": [
+          "first",
+          "second",
+          "missing"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "second",
+              "finished_at": null,
+              "response": {
+                "data": [
+                  {
+                    "video_url": "https://example.test/preview.mp4"
+                  }
+                ]
+              }
+            },
+            null,
+            {
+              "id": "first",
+              "finished_at": 1,
+              "response": {
+                "success": true,
+                "task_id": "first",
+                "data": [
+                  {
+                    "video_url": "https://example.test/first.mp4"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "",
+        "trace_id": "",
+        "media_urls": [
+          "https://example.test/first.mp4"
+        ],
+        "data": [
+          {
+            "status": "succeeded",
+            "success": true,
+            "task_id": "first",
+            "trace_id": "",
+            "media_urls": [
+              "https://example.test/first.mp4"
+            ],
+            "data": [
+              {
+                "video_url": "https://example.test/first.mp4"
+              }
+            ],
+            "result": {
+              "success": true,
+              "task_id": "first",
+              "data": [
+                {
+                  "video_url": "https://example.test/first.mp4"
+                }
+              ]
+            }
+          },
+          {
+            "status": "pending",
+            "success": false,
+            "task_id": "second",
+            "trace_id": "",
+            "media_urls": [],
+            "data": [
+              {}
+            ],
+            "result": {
+              "data": [
+                {}
+              ]
+            }
+          },
+          {
+            "status": "not_found",
+            "success": false,
+            "task_id": "missing",
+            "trace_id": "",
+            "media_urls": [],
+            "data": null,
+            "result": null
+          }
+        ],
+        "result": {
+          "items": [
+            {
+              "status": "succeeded",
+              "success": true,
+              "task_id": "first",
+              "trace_id": "",
+              "media_urls": [
+                "https://example.test/first.mp4"
+              ],
+              "data": [
+                {
+                  "video_url": "https://example.test/first.mp4"
+                }
+              ],
+              "result": {
+                "success": true,
+                "task_id": "first",
+                "data": [
+                  {
+                    "video_url": "https://example.test/first.mp4"
+                  }
+                ]
+              }
+            },
+            {
+              "status": "pending",
+              "success": false,
+              "task_id": "second",
+              "trace_id": "",
+              "media_urls": [],
+              "data": [
+                {}
+              ],
+              "result": {
+                "data": [
+                  {}
+                ]
+              }
+            },
+            {
+              "status": "not_found",
+              "success": false,
+              "task_id": "missing",
+              "trace_id": "",
+              "media_urls": [],
+              "data": null,
+              "result": null
+            }
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "bad_first_frame",
+      "action": "happyhorse_image_to_video",
+      "input": {
+        "image_url": "not-a-url",
+        "model": "happyhorse-1.1-i2v",
+        "duration": 3,
+        "resolution": "720P"
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "image URL"
+    },
+    {
+      "name": "wrong_model_family",
+      "action": "happyhorse_reference_to_video",
+      "input": {
+        "prompt": "Scene",
+        "image_urls": "https://example.test/first.png",
+        "model": "happyhorse-1.0-i2v",
+        "duration": 3,
+        "resolution": "720P",
+        "ratio": "16:9"
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "model"
+    },
+    {
+      "name": "reference_ten",
+      "action": "happyhorse_reference_to_video",
+      "input": {
+        "prompt": "Scene",
+        "image_urls": "[\"https://example.test/0.png\", \"https://example.test/1.png\", \"https://example.test/2.png\", \"https://example.test/3.png\", \"https://example.test/4.png\", \"https://example.test/5.png\", \"https://example.test/6.png\", \"https://example.test/7.png\", \"https://example.test/8.png\", \"https://example.test/first.png\"]",
+        "model": "happyhorse-1.1-r2v",
+        "duration": 3,
+        "resolution": "720P",
+        "ratio": "16:9"
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "reference image"
+    },
+    {
+      "name": "reference_blank_prompt",
+      "action": "happyhorse_reference_to_video",
+      "input": {
+        "prompt": " ",
+        "image_urls": "https://example.test/first.png",
+        "model": "happyhorse-1.1-r2v",
+        "duration": 3,
+        "resolution": "720P",
+        "ratio": "16:9"
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "description"
+    },
+    {
+      "name": "edit_six",
+      "action": "happyhorse_video_edit",
+      "input": {
+        "prompt": "Edit",
+        "video_url": "https://example.test/source.mp4",
+        "image_urls": "[\"https://example.test/0.png\", \"https://example.test/1.png\", \"https://example.test/2.png\", \"https://example.test/3.png\", \"https://example.test/4.png\", \"https://example.test/5.png\"]",
+        "model": "happyhorse-1.0-video-edit",
+        "resolution": "720P",
+        "audio_setting": "auto"
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "reference image"
+    },
+    {
+      "name": "edit_bad_video",
+      "action": "happyhorse_video_edit",
+      "input": {
+        "prompt": "Edit",
+        "video_url": "file:///tmp/a.mp4",
+        "model": "happyhorse-1.0-video-edit",
+        "resolution": "720P",
+        "audio_setting": "auto"
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "video URL"
+    },
+    {
+      "name": "edit_bad_audio",
+      "action": "happyhorse_video_edit",
+      "input": {
+        "prompt": "Edit",
+        "video_url": "https://example.test/source.mp4",
+        "model": "happyhorse-1.0-video-edit",
+        "resolution": "720P",
+        "audio_setting": "replace"
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "Invalid"
+    },
+    {
+      "name": "create_missing_task_id",
+      "action": "happyhorse_image_to_video",
+      "input": {
+        "image_url": "https://example.test/idless.png",
+        "model": "happyhorse-1.1-i2v",
+        "duration": 3,
+        "resolution": "720P"
+      },
+      "route": "/happyhorse/videos",
+      "request": {
+        "action": "image_to_video",
+        "model": "happyhorse-1.1-i2v",
+        "image_url": "https://example.test/idless.png",
+        "duration": 3,
+        "resolution": "720P",
+        "async": true
+      },
+      "response": {
+        "status": 200,
+        "body": {}
+      },
+      "expected": null,
+      "error": "No task ID"
+    },
+    {
+      "name": "task_not_found",
+      "action": "happyhorse_task_retrieve",
+      "input": {
+        "task_id": "missing",
+        "wait_seconds": 0
+      },
+      "route": "/happyhorse/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "missing"
+      },
+      "response": {
+        "status": 200,
+        "body": {}
+      },
+      "expected": null,
+      "error": "Task not found"
+    },
+    {
+      "name": "wrong_task",
+      "action": "happyhorse_task_retrieve",
+      "input": {
+        "task_id": "requested",
+        "wait_seconds": 0
+      },
+      "route": "/happyhorse/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "requested"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "different",
+          "finished_at": null
+        }
+      },
+      "expected": null,
+      "error": "original task"
+    },
+    {
+      "name": "finished_no_video",
+      "action": "happyhorse_task_retrieve",
+      "input": {
+        "task_id": "empty",
+        "wait_seconds": 0
+      },
+      "route": "/happyhorse/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "empty"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "empty",
+          "finished_at": 1,
+          "response": {
+            "success": true,
+            "task_id": "empty",
+            "data": []
+          }
+        }
+      },
+      "expected": null,
+      "error": "no final video"
+    },
+    {
+      "name": "failed_original",
+      "action": "happyhorse_task_retrieve",
+      "input": {
+        "task_id": "failed",
+        "wait_seconds": 0
+      },
+      "route": "/happyhorse/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "failed"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "failed",
+          "finished_at": 1,
+          "response": {
+            "success": false,
+            "task_id": "failed",
+            "error": {
+              "message": "fixture-private"
+            },
+            "data": [
+              {
+                "video_url": "https://example.test/preview.mp4"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "status": "failed",
+        "success": false,
+        "task_id": "failed",
+        "trace_id": "",
+        "media_urls": [],
+        "data": [
+          {}
+        ],
+        "result": {
+          "success": false,
+          "task_id": "failed",
+          "error": "Operation failed; inspect its task or trace ID.",
+          "data": [
+            {}
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "batch_duplicate",
+      "action": "happyhorse_tasks_retrieve_batch",
+      "input": {
+        "ids": "first,first"
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "unique"
+    },
+    {
+      "name": "batch_wrong_id",
+      "action": "happyhorse_tasks_retrieve_batch",
+      "input": {
+        "ids": "first"
+      },
+      "route": "/happyhorse/tasks",
+      "request": {
+        "action": "retrieve_batch",
+        "ids": [
+          "first"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "other",
+              "finished_at": null
+            }
+          ]
+        }
+      },
+      "expected": null,
+      "error": "original tasks"
+    }
+  ]
+}

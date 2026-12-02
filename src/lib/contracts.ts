@@ -6,6 +6,7 @@ export type EndpointSpec = {
   media_response?: boolean; selector?: Record<string, string>; selector_default?: string; read_only?: boolean;
   asynchronous?: boolean; destructive?: boolean;
 };
+
 export const serviceName: string = "HappyHorse";
 export const taskPath = "/happyhorse/tasks";
 export const endpoints: Record<string, EndpointSpec> = {
@@ -247,4 +248,26 @@ export const endpoints: Record<string, EndpointSpec> = {
     ],
     "media_response": false
   }
+};
+
+// Keep the original creation action for existing flows and bind each new
+// action to its own model family and only the defaults it actually uses.
+const video = endpoints.happyhorse_generate_video;
+video.defaults = { ...video.defaults, model: 'happyhorse-1.1-t2v' };
+video.fixed = { action: 'generate' };
+endpoints.happyhorse_image_to_video = {
+  ...video, defaults: { model: 'happyhorse-1.1-i2v', resolution: '720P', duration: 3 },
+  fixed: { action: 'image_to_video' },
+};
+endpoints.happyhorse_reference_to_video = {
+  ...video, defaults: { model: 'happyhorse-1.1-r2v', resolution: '720P', duration: 3, ratio: '16:9' },
+  fixed: { action: 'reference_to_video' },
+};
+endpoints.happyhorse_video_edit = {
+  ...video, defaults: { model: 'happyhorse-1.0-video-edit', resolution: '720P', audio_setting: 'auto' },
+  fixed: { action: 'video_edit' },
+};
+const task = endpoints.happyhorse_task_retrieve;
+endpoints.happyhorse_tasks_retrieve_batch = {
+  ...task, operation: 'batch', defaults: {}, fixed: { action: 'retrieve_batch' },
 };
