@@ -39,7 +39,7 @@
             "pieceName": "@acedatacloud/piece-happyhorse",
             "actionName": "happyhorse_reference_to_video",
             "sampleData": {},
-            "pieceVersion": "0.1.5",
+            "pieceVersion": "0.1.6",
             "propertySettings": {
               "prompt": {
                 "type": "MANUAL"
@@ -85,7 +85,7 @@
               "pieceName": "@acedatacloud/piece-happyhorse",
               "actionName": "happyhorse_task_retrieve",
               "sampleData": {},
-              "pieceVersion": "0.1.5",
+              "pieceVersion": "0.1.6",
               "propertySettings": {
                 "task_id": {
                   "type": "MANUAL"
