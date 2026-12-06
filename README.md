@@ -6,7 +6,7 @@ Create or edit HappyHorse videos with Ace Data Cloud, then query the **same task
 
 ## 1. Install the released package
 
-[Activepieces community publication guide](https://www.activepieces.com/docs/build-pieces/sharing-pieces/community). For Activepieces CE 0.92.2+, a platform administrator uses **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry** and enters `@acedatacloud/piece-happyhorse` with a published version (this source targets `0.1.6`). Once installed, search **HappyHorse** in a flow and confirm its name and icon. The six actions create from text, animate a first-frame image, create from reference images, edit a video, retrieve one task, and retrieve a batch of tasks.
+[Activepieces community publication guide](https://www.activepieces.com/docs/build-pieces/sharing-pieces/community). For Activepieces CE 0.92.2+, a platform administrator uses **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry** and enters `@acedatacloud/piece-happyhorse` with a published version (this source targets `0.1.7`). Once installed, search **HappyHorse** in a flow and confirm its name and icon. The six actions create from text, animate a first-frame image, create from reference images, edit a video, retrieve one task, and retrieve a batch of tasks.
 
 ![Official Activepieces custom-piece installation dialog](docs/screenshots/install-piece.png)
 
